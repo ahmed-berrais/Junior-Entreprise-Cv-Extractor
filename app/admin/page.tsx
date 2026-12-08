@@ -25,7 +25,7 @@ export default async function AdminOverviewPage() {
   );
 }
 
-const PEOPLE = ["candidates", "approved_profiles", "draft_profiles", "hidden_profiles", "companies"] as const;
+const PEOPLE = ["candidates", "approved_profiles", "draft_profiles", "hidden_profiles", "companies", "guests"] as const;
 const QUEUE = ["jobs_queued", "jobs_failed_today", "jobs_done_today"] as const;
 
 async function Overview() {

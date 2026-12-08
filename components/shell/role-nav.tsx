@@ -6,8 +6,7 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   BadgeCheck, Building2, ClipboardList, DoorOpen, FileUser, Gauge, House, LifeBuoy,
-  ScanLine, Store, UserRound, UsersRound, Workflow, type LucideIcon,
-} from "lucide-react";
+  ScanLine, Store, UserRound, UsersRound, Workflow, UserPlus, type LucideIcon } from "lucide-react";
 import { cn } from "cn";
 import type { Role } from "@/lib/access";
 import { isActive, navFor, usesTabBar, type NavIcon } from "./nav";
@@ -15,7 +14,7 @@ import { isActive, navFor, usesTabBar, type NavIcon } from "./nav";
 const ICONS: Record<NavIcon, LucideIcon> = {
   home: House, profile: UserRound, help: LifeBuoy, cvs: FileUser, scan: ScanLine, company: Store,
   overview: Gauge, companies: Building2, candidates: UsersRound, jobs: Workflow,
-  attendance: BadgeCheck, reception: ClipboardList, door: DoorOpen,
+  attendance: BadgeCheck, reception: ClipboardList, door: DoorOpen, guests: UserPlus,
 };
 
 export function DesktopNav({ role }: { role: Role }) {

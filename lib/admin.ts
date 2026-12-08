@@ -11,7 +11,7 @@ export async function isAdmin() {
 
 // The counts on /admin, from one database call (admin_stats, supabase/migrations/..._admin_overview.sql).
 export const STAT_KEYS = [
-  "candidates", "approved_profiles", "draft_profiles", "hidden_profiles", "companies",
+  "candidates", "approved_profiles", "draft_profiles", "hidden_profiles", "companies", "guests",
   "jobs_queued", "jobs_failed_today", "jobs_done_today",
 ] as const;
 export type AdminStats = Record<(typeof STAT_KEYS)[number], number>;
@@ -25,7 +25,7 @@ export type AdminCandidate = {
   user_id: string;
   email: string;
   name: string | null;
-  status: "draft" | "approved";
+  status: "draft" | "approved" | "none";   // none = signed up, no profile yet (08-12)
   hidden: boolean;
   looking_for: "pfe" | "internship" | "job" | null;
   created_at: string;

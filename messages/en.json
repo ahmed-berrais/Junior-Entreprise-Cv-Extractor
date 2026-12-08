@@ -540,7 +540,8 @@
         "companies": "Companies",
         "jobs_queued": "Waiting in the queue",
         "jobs_failed_today": "Failed today",
-        "jobs_done_today": "Done today"
+        "jobs_done_today": "Done today",
+        "guests": "Guests"
       },
       "failedTitle": "Failed extractions",
       "failedIntro": "Newest first. If many fail with the same message, the AI quota or a key is the problem, not the candidates.",
@@ -561,7 +562,7 @@
     },
     "candidates": {
       "title": "Candidates",
-      "intro": "Every candidate with a profile, newest first. Delete only junk or abuse: it can't be undone.",
+      "intro": "Every candidate account, with or without a CV, newest first. Delete removes the whole account: it can't be undone.",
       "count": "{count, plural, =0 {No candidate yet} one {# candidate} other {# candidates}}",
       "name": "Name",
       "email": "Email",
@@ -578,12 +579,13 @@
         "job": "Job"
       },
       "delete": "Delete",
-      "deleteTitle": "Delete this profile?",
-      "deleteText": "{who}'s profile, draft and CV jobs will be deleted. Companies will no longer find it. Their login stays, so they can start again. This can't be undone.",
+      "deleteTitle": "Delete this candidate?",
+      "deleteText": "{who}'s whole account will be deleted: login, profile, draft, CV jobs and door check-in. Companies will no longer find it. This can't be undone.",
       "cancel": "Cancel",
-      "confirm": "Delete the profile",
-      "deleted": "Profile deleted.",
-      "deleteFailed": "The profile could not be deleted. Try again."
+      "confirm": "Delete the candidate",
+      "deleted": "Candidate deleted.",
+      "deleteFailed": "The candidate could not be deleted. Try again.",
+      "none": "No CV yet"
     }
   },
   "shell": {
@@ -603,7 +605,8 @@
       "jobs": "Extractions",
       "attendance": "Attendance",
       "receptionists": "Reception",
-      "door": "Door"
+      "door": "Door",
+      "guests": "Guests"
     }
   },
   "profileSheet": {
@@ -727,7 +730,14 @@
     "offlineHint": "Check the phone's internet, then scan again.",
     "tapNext": "Tap for the next person",
     "next": "Scan the next person",
-    "thisSession": "Checked in from this phone"
+    "thisSession": "Checked in from this phone",
+    "menu": {
+      "scan": "Open the scanner",
+      "scanHint": "Students: scan their QR code.",
+      "guest": "Add a guest",
+      "guestHint": "Guests and professionals, no QR code.",
+      "back": "Back"
+    }
   },
   "jobs": {
     "title": "Extractions",
@@ -929,5 +939,45 @@
         "a": "Your profile is kept for this job fair, and you can delete it with your account at any time from \"My profile\". You can also ask to see, correct or delete your data by writing to pristini.cv.platform@gmail.com."
       }
     ]
+  },
+  "guests": {
+    "title": "New guest",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "goal": "Why did they come?",
+    "goalHint": "E.g. hire interns, meet the students…",
+    "heardFrom": "How did they hear about the event?",
+    "choose": "Choose…",
+    "heard": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok",
+      "university": "University / teacher",
+      "friend": "A friend or word of mouth",
+      "poster": "Poster or flyer",
+      "club_member": "A Pristini JE club member",
+      "email": "Email",
+      "company": "My company / employer",
+      "website": "The event website",
+      "other": "Other"
+    },
+    "save": "Save the guest",
+    "saving": "Saving…",
+    "savedTitle": "Guest saved",
+    "another": "Add another guest",
+    "invalid": "Check the fields: the phone takes digits, +, spaces only.",
+    "failed": "That didn't work. Try again in a moment.",
+    "offline": "No connection. Check the phone's internet.",
+    "privacy": "Club only: neither companies nor students see this list.",
+    "adminTitle": "Guests",
+    "adminIntro": "Guests and professionals registered at the door. Club only, to hand to the university after the fair.",
+    "count": "{count, plural, =0 {No guest yet} one {# guest} other {# guests}}",
+    "download": "Download (Excel / CSV)",
+    "when": "Arrived",
+    "name": "Name",
+    "adminOnly": "This page is for the club's admin only.",
+    "loadFailed": "The list can't be loaded right now."
   }
 }

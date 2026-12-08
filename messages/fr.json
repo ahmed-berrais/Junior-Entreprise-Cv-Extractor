@@ -540,7 +540,8 @@
         "companies": "Entreprises",
         "jobs_queued": "En attente dans la file",
         "jobs_failed_today": "Échecs aujourd'hui",
-        "jobs_done_today": "Terminés aujourd'hui"
+        "jobs_done_today": "Terminés aujourd'hui",
+        "guests": "Invités"
       },
       "failedTitle": "Extractions en échec",
       "failedIntro": "Les plus récentes d'abord. Si beaucoup échouent avec le même message, le problème vient du quota de l'IA ou d'une clé, pas des candidats.",
@@ -561,7 +562,7 @@
     },
     "candidates": {
       "title": "Candidats",
-      "intro": "Tous les candidats qui ont un profil, les plus récents d'abord. Ne supprimez que les profils indésirables ou abusifs : c'est irréversible.",
+      "intro": "Tous les comptes candidats, avec ou sans CV, les plus récents d'abord. Supprimer efface le compte entier : c'est irréversible.",
       "count": "{count, plural, =0 {Aucun candidat pour l'instant} one {# candidat} other {# candidats}}",
       "name": "Nom",
       "email": "E-mail",
@@ -578,12 +579,13 @@
         "job": "Emploi"
       },
       "delete": "Supprimer",
-      "deleteTitle": "Supprimer ce profil ?",
-      "deleteText": "Le profil, le brouillon et les tâches CV de {who} seront supprimés. Les entreprises ne le trouveront plus. Son compte reste, il pourra recommencer. C'est irréversible.",
+      "deleteTitle": "Supprimer ce candidat ?",
+      "deleteText": "Le compte de {who} sera supprimé entièrement : connexion, profil, brouillon, tâches CV et présence à l'entrée. Les entreprises ne le trouveront plus. C'est irréversible.",
       "cancel": "Annuler",
-      "confirm": "Supprimer le profil",
-      "deleted": "Profil supprimé.",
-      "deleteFailed": "Le profil n'a pas pu être supprimé. Réessayez."
+      "confirm": "Supprimer le candidat",
+      "deleted": "Candidat supprimé.",
+      "deleteFailed": "Le candidat n'a pas pu être supprimé. Réessayez.",
+      "none": "Pas de CV"
     }
   },
   "shell": {
@@ -603,7 +605,8 @@
       "jobs": "Extractions",
       "attendance": "Présences",
       "receptionists": "Accueil",
-      "door": "Entrée"
+      "door": "Entrée",
+      "guests": "Invités"
     }
   },
   "profileSheet": {
@@ -727,7 +730,14 @@
     "offlineHint": "Vérifiez l'internet du téléphone, puis scannez à nouveau.",
     "tapNext": "Touchez pour la personne suivante",
     "next": "Scanner la personne suivante",
-    "thisSession": "Enregistrés depuis ce téléphone"
+    "thisSession": "Enregistrés depuis ce téléphone",
+    "menu": {
+      "scan": "Ouvrir le scan",
+      "scanHint": "Étudiants : scannez leur QR code.",
+      "guest": "Ajouter un invité",
+      "guestHint": "Invités et professionnels, sans QR code.",
+      "back": "Retour"
+    }
   },
   "jobs": {
     "title": "Extractions",
@@ -929,5 +939,45 @@
         "a": "Votre profil est conservé pour ce salon de l'emploi, et vous pouvez le supprimer avec votre compte à tout moment depuis « Mon profil ». Vous pouvez aussi demander à consulter, corriger ou supprimer vos données en écrivant à pristini.cv.platform@gmail.com."
       }
     ]
+  },
+  "guests": {
+    "title": "Nouvel invité",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "phone": "Téléphone",
+    "goal": "Pourquoi est-il venu ?",
+    "goalHint": "Ex. recruter des stagiaires, rencontrer les étudiants…",
+    "heardFrom": "Comment a-t-il connu l'événement ?",
+    "choose": "Choisir…",
+    "heard": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "linkedin": "LinkedIn",
+      "tiktok": "TikTok",
+      "university": "Université / enseignant",
+      "friend": "Ami ou bouche-à-oreille",
+      "poster": "Affiche ou flyer",
+      "club_member": "Un membre du club Pristini JE",
+      "email": "E-mail",
+      "company": "Mon entreprise / employeur",
+      "website": "Site web de l'événement",
+      "other": "Autre"
+    },
+    "save": "Enregistrer l'invité",
+    "saving": "Enregistrement…",
+    "savedTitle": "Invité enregistré",
+    "another": "Ajouter un autre invité",
+    "invalid": "Vérifiez les champs : le téléphone ne prend que des chiffres, +, espaces.",
+    "failed": "Ça n'a pas marché. Réessayez dans un instant.",
+    "offline": "Pas de connexion. Vérifiez l'internet du téléphone.",
+    "privacy": "Réservé au club : ni les entreprises ni les étudiants ne voient cette liste.",
+    "adminTitle": "Invités",
+    "adminIntro": "Les invités et professionnels enregistrés à l'entrée. Réservé au club, à transmettre à l'université après l'événement.",
+    "count": "{count, plural, =0 {Aucun invité pour l'instant} one {# invité} other {# invités}}",
+    "download": "Télécharger (Excel / CSV)",
+    "when": "Arrivé le",
+    "name": "Nom",
+    "adminOnly": "Cette page est réservée à l'administrateur du club.",
+    "loadFailed": "La liste ne peut pas être chargée pour le moment."
   }
 }

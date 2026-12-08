@@ -55,7 +55,7 @@ async function Candidates() {
                       <td className="px-4 py-3 break-all">{c.email}</td>
                       <td className="px-4 py-3">
                         <div className="flex flex-wrap gap-1">
-                          <Badge variant={c.status === "approved" ? "default" : "secondary"}>
+                          <Badge variant={c.status === "approved" ? "default" : c.status === "none" ? "outline" : "secondary"}>
                             {t(`candidates.${c.status}`)}
                           </Badge>
                           {c.hidden && <Badge variant="outline">{t("candidates.hidden")}</Badge>}
