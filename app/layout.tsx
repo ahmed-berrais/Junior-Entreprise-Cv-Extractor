@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from "react";
 import { Geist_Mono, Figtree } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { SiteFooter } from "@/components/site/site-footer";
-import { SiteHeader } from "@/components/site/site-header";
+import { AppHeader } from "@/components/shell/app-header";
 import { HtmlLang } from "@/components/site/html-lang";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CV Extractor · Pristini JE",
-  description: "Job fair CV platform",
+  title: "Pristini Job Fair · 11 November 2026",
+  description: "Upload your CV once and every company at the Pristini JE job fair can find you.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <NextIntlClientProvider>
             <HtmlLang />
-            <SiteHeader />
+            <AppHeader />
             <div className="flex flex-1 flex-col">{children}</div>
             <SiteFooter />
           </NextIntlClientProvider>

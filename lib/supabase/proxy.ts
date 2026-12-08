@@ -2,7 +2,8 @@
 // and passes the fresh cookies on to the page and back to the browser.
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
-import { asRole, loginFor, pageRedirect, requiredRole } from "@/lib/access";
+import { asRole, canAccess, loginFor, pageRedirect, requiredRole } from "@/lib/access";
+import { supabaseUrl } from "./url";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -11,7 +12,7 @@ export async function updateSession(request: NextRequest) {
     return response;
   }
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseUrl(),
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
@@ -38,7 +39,7 @@ export async function updateSession(request: NextRequest) {
   const required = requiredRole(path);
   let blocked: NextResponse | null = null;
   if (path.startsWith("/api/")) {
-    if (required && required !== role) blocked = NextResponse.json({ error: !user ? "not_logged_in" : required === "candidate" ? "not_candidate" : "forbidden" }, { status: user ? 403 : 401 });
+    if (required && !canAccess(path, role)) blocked = NextResponse.json({ error: !user ? "not_logged_in" : required === "candidate" ? "not_candidate" : "forbidden" }, { status: user ? 403 : 401 });
   } else {
     const redirect = pageRedirect(path, role);
     if (redirect) blocked = NextResponse.redirect(new URL(disabled ? `${loginFor.company}?error=disabled` : redirect, request.url));

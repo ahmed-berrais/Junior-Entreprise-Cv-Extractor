@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { getCurrentUser } from "@/lib/auth";
 import { PageContainer } from "@/components/site/page-container";
 import UploadForm from "@/components/candidate/upload-form";
+import { NoCvCard } from "@/components/candidate/no-cv-card";
 
 export async function generateMetadata() {
   const t = await getTranslations("upload");
@@ -26,5 +27,5 @@ export default async function UploadPage() {
 async function CandidateOnly() {
   const user = await getCurrentUser();
   if (!user || user.role !== "candidate") redirect("/candidate/login");
-  return <UploadForm />;
+  return <div className="space-y-5"><UploadForm /><NoCvCard /></div>;
 }

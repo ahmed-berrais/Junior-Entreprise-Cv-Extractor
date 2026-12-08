@@ -62,11 +62,36 @@ def fallback_model_name() -> str | None:
     return os.environ.get("GEMINI_FALLBACK_MODEL", "gemini-3.5-flash") or None
 
 
+def use_vertex() -> bool:
+    """Whether extraction goes through Vertex AI instead of an AI Studio key.
+
+    Ahmed, 02-11: **extraction runs on the GCP project's free Vertex credit.** The AI Studio
+    key is prepaid and its credit is spent (it answers HTTP 402), so it is not the extraction
+    path. On the VM the `cv-worker` service account is attached to the machine, so Vertex needs
+    no key at all. Embeddings are unaffected: they keep using the free AI Studio keys (rule 1,
+    same model either way)."""
+    return os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "").strip().lower() in ("1", "true", "yes")
+
+
 def make_client(api_key: str | None = None) -> genai.Client:
-    key = api_key or os.environ.get("GEMINI_API_KEY")
+    # An explicit key wins: that is how embeddings pass their own free key.
+    # vertexai=False is NOT optional: the SDK reads GOOGLE_GENAI_USE_VERTEXAI from the environment
+    # by itself, so on the VM a plain Client(api_key=...) silently became a Vertex client and every
+    # embedding failed with 403 (an AI Studio key is not a Vertex credential). Measured 03-11.
+    if api_key:
+        return genai.Client(api_key=api_key, vertexai=False)
+    if use_vertex():
+        project = os.environ.get("GOOGLE_CLOUD_PROJECT")
+        if not project:
+            raise ConfigError("GOOGLE_CLOUD_PROJECT is not set, and Vertex needs it")
+        # "global", not the VM's region: measured 03-11, the Gemini 3.5 models answer 404 on every
+        # regional endpoint (europe-west1, europe-west4, us-central1) and only "global" serves them.
+        location = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
+        return genai.Client(vertexai=True, project=project, location=location)
+    key = os.environ.get("GEMINI_API_KEY")
     if not key:
         raise ConfigError("GEMINI_API_KEY is not set")
-    return genai.Client(api_key=key)
+    return genai.Client(api_key=key, vertexai=False)
 
 
 def _retry_after(error: errors.APIError) -> float | None:

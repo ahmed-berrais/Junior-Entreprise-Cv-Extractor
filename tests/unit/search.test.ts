@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseSearchParams } from "../../lib/search/params";
-import { embedQuery, EMBED_DIMENSIONS, EmbedFailed } from "../../lib/search/embed-query";
+import { embedQuery, embedKeys, __resetKeyCursor, EMBED_DIMENSIONS, EmbedFailed } from "../../lib/search/embed-query";
 import { runSearch, SearchFailed, type SearchDeps, type SearchRow } from "../../lib/search/run-search";
 import example from "../fixtures/example-profile.json";
 
@@ -162,4 +162,75 @@ test("a database error is thrown with its code, never returned as an empty resul
     }),
     (e) => e instanceof SearchFailed && e.code === "22023",
   );
+});
+
+// ── Several free keys: when one is out of quota, pass to the next (Ahmed, 02-11) ──
+async function withEmbedKeys<T>(keys: string[], run: () => Promise<T>): Promise<T> {
+  const names = ["GEMINI_EMBED_API_KEY", ...Array.from({ length: 8 }, (_, i) => `GEMINI_EMBED_API_KEY_${i + 2}`)];
+  const before = names.map((n) => [n, process.env[n]] as const);
+  names.forEach((n) => delete process.env[n]);
+  keys.forEach((k, i) => (process.env[names[i]] = k));
+  __resetKeyCursor(); // the cursor survives on purpose in production; each test starts clean
+  try {
+    return await run();
+  } finally {
+    for (const [n, v] of before) {
+      if (v === undefined) delete process.env[n];
+      else process.env[n] = v;
+    }
+  }
+}
+
+// Each call records the key it was given and answers with that key's queued response.
+const keyRecorder = (answers: Record<string, Response[]>) => {
+  const used: string[] = [];
+  const fetchFn = (async (_url: string, init: RequestInit) => {
+    const key = (init.headers as Record<string, string>)["x-goog-api-key"];
+    used.push(key);
+    return answers[key].shift()!;
+  }) as unknown as typeof fetch;
+  return { used, fetchFn };
+};
+
+const okVector = () => new Response(JSON.stringify({ embedding: { values: Array(EMBED_DIMENSIONS).fill(2) } }));
+const quotaGone = (status: number) => new Response("{}", { status });
+
+test("the keys are read in order, and a gap ends the list", async () => {
+  await withEmbedKeys(["k1", "k2", "k3"], async () => assert.deepEqual(embedKeys(), ["k1", "k2", "k3"]));
+  await withEmbedKeys(["k1"], async () => {
+    process.env.GEMINI_EMBED_API_KEY_3 = "k3"; // _2 missing: the list must stop at _1
+    assert.deepEqual(embedKeys(), ["k1"]);
+    delete process.env.GEMINI_EMBED_API_KEY_3;
+  });
+});
+
+for (const status of [402, 429]) {
+  test(`a key that is out of quota (HTTP ${status}) passes the search to the next key`, async () => {
+    await withEmbedKeys(["spent", "fresh"], async () => {
+      const { used, fetchFn } = keyRecorder({ spent: [quotaGone(status)], fresh: [okVector()] });
+      const vector = await embedQuery("computer vision", { fetchFn });
+      assert.equal(vector.length, EMBED_DIMENSIONS);
+      assert.deepEqual(used, ["spent", "fresh"]);
+    });
+  });
+}
+
+test("the next search starts at the key that worked, not at the spent one", async () => {
+  await withEmbedKeys(["spent", "fresh"], async () => {
+    const first = keyRecorder({ spent: [quotaGone(429)], fresh: [okVector()] });
+    await embedQuery("first search", { fetchFn: first.fetchFn });
+    const second = keyRecorder({ fresh: [okVector()] });
+    await embedQuery("second search", { fetchFn: second.fetchFn });
+    assert.deepEqual(second.used, ["fresh"], "the spent key is not asked again");
+  });
+});
+
+test("a recruiter never waits on more than two keys", async () => {
+  await withEmbedKeys(["a", "b", "c", "d"], async () => {
+    const { used, fetchFn } = keyRecorder({
+      a: [quotaGone(429)], b: [quotaGone(429)], c: [quotaGone(429)], d: [quotaGone(429)],
+    });
+    await assert.rejects(embedQuery("x", { fetchFn }), EmbedFailed);
+    assert.equal(used.length, 2, "two calls at most, then word-only search takes over");
+  });
 });

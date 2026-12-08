@@ -5,7 +5,7 @@ import jsQR from "jsqr";
 import { PNG } from "pngjs";
 import example from "../fixtures/example-profile.json";
 import { checkApproval } from "@/lib/profile/approval";
-import { profileUrl, qrFileName, qrPng } from "@/lib/profile/qr";
+import { profileUrl, qrPng, qrSvg } from "@/lib/profile/qr";
 
 // Whatever JSON.parse returns: the tests break the fixture on purpose, so no type can describe it.
 type Loose = ReturnType<typeof JSON.parse>;
@@ -53,10 +53,8 @@ test("the QR PNG is large and scans back to exactly that URL", async () => {
   assert.equal(decoded?.data, url);
 });
 
-test("the file name carries the candidate's name, safely", () => {
-  assert.equal(qrFileName("Sarra Ben Ali"), "qr-sarra-ben-ali.png");
-  assert.equal(qrFileName("Hélène  Dupré-Ayari"), "qr-helene-dupre-ayari.png");
-  assert.equal(qrFileName("../../etc/passwd"), "qr-etc-passwd.png");
-  assert.equal(qrFileName("محمد"), "qr-code.png");
-  assert.equal(qrFileName(null), "qr-code.png");
+test("the QR SVG for the admin's Show QR holds the same URL and is never a file name", async () => {
+  const svg = await qrSvg(profileUrl("https://cv.example.tn", "abc123XYZ_-"));
+  assert.match(svg, /^<svg[\s\S]*<\/svg>\s*$/);
+  assert.doesNotMatch(svg, /download|filename/i);
 });

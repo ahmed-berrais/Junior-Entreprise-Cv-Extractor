@@ -43,6 +43,18 @@ class RateLimited(ExtractionFailed):
         self.retry_after = retry_after
 
 
+class QuotaExhausted(ExtractionFailed):
+    """HTTP 402. The key still authenticates, but its credit or free quota is spent.
+
+    Different from RateLimited (429): waiting does not help, only another key does. Embedding
+    rotates to the next key on this (Ahmed, 02-11): "when quota ends in one, pass to the other"."""
+
+    code = "quota_exhausted"
+
+    def __init__(self, message: str):
+        super().__init__(message, status=402)
+
+
 class ProviderError(ExtractionFailed):
     """Any other HTTP or network error from the provider."""
 

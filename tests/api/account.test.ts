@@ -106,15 +106,17 @@ test("after deletion, no row about the candidate remains in any table, and no fi
   await admin.from("profile_drafts").insert({ user_id: c.id, data: example, provider: "gemini" });
   await admin.from("extraction_jobs").insert({ user_id: c.id, kind: "embed" });
   assert.equal((await upload(c.cookie)).status, 201);
+  // ... and they came to the fair: checked in at the door (own build, 02-11).
+  await admin.from("attendance").insert({ user_id: c.id });
   const before = await leftovers(c.id);
-  assert.deepEqual(before, { profiles: 1, profile_drafts: 1, companies: 0, extraction_jobs: 2 });
+  assert.deepEqual(before, { profiles: 1, profile_drafts: 1, companies: 0, extraction_jobs: 2, attendance: 1 });
   assert.equal((await filesOf(c.id)).length, 1);
 
   const r = await deleteAccount(c.cookie, { confirm: "DELETE" });
   assert.equal(r.status, 200, JSON.stringify(r.body));
   assert.deepEqual(r.body, { redirect: "/" });
 
-  assert.deepEqual(await leftovers(c.id), { profiles: 0, profile_drafts: 0, companies: 0, extraction_jobs: 0 });
+  assert.deepEqual(await leftovers(c.id), { profiles: 0, profile_drafts: 0, companies: 0, extraction_jobs: 0, attendance: 0 });
   assert.equal((await filesOf(c.id)).length, 0, "no CV file left in uploads-tmp");
   assert.equal((await admin.auth.admin.getUserById(c.id)).data.user, null, "the login is gone");
   assert.equal((await leftovers(other.id)).profiles, 1, "another candidate is untouched");

@@ -233,15 +233,19 @@ otp_length = 6
 # Number of seconds before the email OTP expires (defaults to 1 hour).
 otp_expiry = 3600
 
-# Use a production-ready SMTP server
+# Auth emails (confirmation, reset) through the club Gmail, like the cloud project (S1-09).
+# Commented here on purpose: CI and local tests sign people up without a mail server. To send real
+# emails from a local stack, uncomment and export SMTP_USER and SMTP_PASSWORD (the Gmail app
+# password, never in git). The platform's own emails (access codes) use the same SMTP_* variables
+# through lib/mail.ts. Production: the same values where Supabase runs (docs/DEPLOY.md).
 # [auth.email.smtp]
 # enabled = true
-# host = "smtp.sendgrid.net"
+# host = "smtp.gmail.com"
 # port = 587
-# user = "apikey"
-# pass = "env(SENDGRID_API_KEY)"
-# admin_email = "admin@email.com"
-# sender_name = "Admin"
+# user = "env(SMTP_USER)"
+# pass = "env(SMTP_PASSWORD)"
+# admin_email = "env(SMTP_USER)"
+# sender_name = "Pristini JE — CV Platform"
 
 # S1-26/S1-27: our confirmation and reset emails (English + French). Their links carry a token_hash,
 # so they open on any device. The cloud project needs the same two templates (docs/DEPLOY.md).

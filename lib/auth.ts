@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { asRole } from "@/lib/access";
 
-export type Role = "candidate" | "company" | "admin";
+export type { Role } from "@/lib/access";
 
 export async function getCurrentUser() {
   // Who is logged in is only known at request time: tells Next.js not to prerender what follows

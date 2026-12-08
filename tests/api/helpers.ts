@@ -28,7 +28,7 @@ export const admin = createClient(supabase.url, supabase.service, {
 
 const created: string[] = [];
 
-export async function createUser(role: "candidate" | "company" | "admin" | null) {
+export async function createUser(role: "candidate" | "company" | "admin" | "receptionist" | null) {
   const email = `test-${randomUUID()}@example.com`;
   const password = `pw-${randomUUID()}`;
   const { data, error } = await admin.auth.admin.createUser({

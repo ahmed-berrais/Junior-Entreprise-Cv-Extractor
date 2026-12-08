@@ -2,11 +2,12 @@
 // It acts as the logged-in user (read from their cookies), so RLS still applies.
 import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
+import { supabaseUrl } from "./url";
 
 export async function createClient() {
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseUrl(),
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {

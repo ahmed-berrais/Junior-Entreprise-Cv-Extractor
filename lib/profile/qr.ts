@@ -12,13 +12,9 @@ export function qrPng(url: string): Promise<Buffer> {
   return QRCode.toBuffer(url, { type: "png", width: QR_SIZE, margin: 2, errorCorrectionLevel: "M" });
 }
 
-// "Hélène Dupré" → "qr-helene-dupre.png". Only a-z, 0-9 and dashes, so the name can't break the file name.
-export function qrFileName(name: string | null | undefined) {
-  const slug = (name ?? "")
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-  return slug ? `qr-${slug}.png` : "qr-code.png";
+// The same QR as an SVG, for the admin's "Show QR" (app/api/admin/candidates/[userId]/qr).
+export function qrSvg(url: string): Promise<string> {
+  return QRCode.toString(url, { type: "svg", margin: 2, errorCorrectionLevel: "M" });
 }
+
+// No file name helper on purpose: the QR is shown in the platform only, never downloaded (Ahmed, 02-11).

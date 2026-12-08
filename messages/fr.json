@@ -114,7 +114,7 @@
     "formats": "PDF, JPG ou PNG, 5 Mo maximum",
     "kb": "Ko",
     "removeFile": "Retirer le CV sélectionné",
-    "consent": "J'accepte de créer mon profil sur la plateforme. Une fois que je l'ai validé, les entreprises inscrites au salon peuvent consulter l'intégralité de mon profil, y compris mes coordonnées. Je comprends que mon CV est lu par Google Gemini (version gratuite, qui peut utiliser ces données pour améliorer les modèles d'IA de Google) pour créer mon profil, et que je peux supprimer mes données à tout moment.",
+    "consent": "J'accepte de créer mon profil sur la plateforme. Une fois que je l'ai validé, les entreprises inscrites au salon peuvent consulter l'intégralité de mon profil, y compris mes coordonnées. Je comprends que mon CV est lu par Google Gemini sur Google Cloud pour créer mon profil, que la partie professionnelle de mon profil (jamais mon nom ni mes coordonnées) est envoyée au service gratuit de Gemini pour le rendre trouvable, et que je peux supprimer mes données à tout moment.",
     "privacy": "Lire la politique de confidentialité (nouvel onglet)",
     "submit": "Importer mon CV",
     "uploading": "Importation de votre CV…",
@@ -129,9 +129,14 @@
     "toReview": "Relire mon profil",
     "unavailable": "Le code QR n'est pas disponible pour le moment. Réessayez plus tard.",
     "title": "Votre profil est validé",
-    "explain": "Montrez ce code QR aux recruteurs pendant le salon.",
+    "explain": "Montrez ce QR code à l'entrée et aux recruteurs à chaque stand.",
     "qrAlt": "Code QR qui ouvre votre profil",
-    "download": "Télécharger mon code QR (PNG)"
+    "passTitle": "Pristini Job Fair",
+    "passDate": "Mercredi 11 novembre 2026",
+    "tipDoorTitle": "À l'entrée",
+    "tipDoor": "Les bénévoles le scannent pour vous laisser entrer. Gardez cette page ouverte en arrivant.",
+    "tipBrightTitle": "Scan plus rapide",
+    "tipBright": "Montez la luminosité de votre écran avant de le montrer."
   },
   "site": {
     "clubName": "Pristini Junior Entreprise",
@@ -149,13 +154,18 @@
     "roles": {
       "candidate": "Candidat",
       "company": "Entreprise",
-      "admin": "Admin"
+      "admin": "Admin",
+      "receptionist": "Accueil"
     },
     "language": {
       "label": "Langue",
       "en": "English",
       "fr": "Français"
-    }
+    },
+    "footerNav": "Aide et informations",
+    "studentGuide": "Guide étudiant",
+    "companyGuide": "Guide entreprise",
+    "faq": "FAQ"
   },
   "styleguide": {
     "title": "Guide de style",
@@ -396,7 +406,7 @@
     "sections": [
       {
         "title": "1. Comment votre CV est lu (extraction par IA)",
-        "text": "Pour vous éviter de longs formulaires, nous envoyons votre CV à un service d'intelligence artificielle, Google Gemini, qui le lit et remplit votre profil. Nous utilisons la version gratuite de Gemini : Google peut donc utiliser votre CV pour entraîner et améliorer ses modèles d'IA."
+        "text": "Pour vous éviter de longs formulaires, nous envoyons votre CV à un service d'intelligence artificielle, Google Gemini, qui le lit et remplit votre profil. Votre CV est lu via Google Cloud (Vertex AI), qui ne l'utilise pas pour entraîner les modèles de Google. Pour que votre profil soit trouvable, sa partie professionnelle (titre, compétences, expériences, projets, formation, certifications, jamais votre nom, votre e-mail, votre téléphone ni vos liens) est aussi envoyée au service gratuit de Gemini, que Google peut utiliser pour améliorer ses modèles d'IA."
       },
       {
         "title": "2. Votre fichier CV n'est pas conservé",
@@ -404,7 +414,7 @@
       },
       {
         "title": "3. Qui peut voir votre profil ?",
-        "text": "Personne ne voit rien avant que vous ayez vérifié et validé votre profil. Une fois validé, toutes les entreprises inscrites au salon peuvent consulter l'intégralité de votre profil, y compris votre téléphone et votre e-mail, afin de vous contacter pour un entretien. En dehors de ces entreprises, le seul service qui reçoit votre CV est Google Gemini, qui le lit. Nous ne vendons jamais vos données."
+        "text": "Personne ne voit rien avant que vous ayez vérifié et validé votre profil. Une fois validé, toutes les entreprises inscrites au salon peuvent consulter l'intégralité de votre profil, y compris votre téléphone et votre e-mail, afin de vous contacter pour un entretien. En dehors de ces entreprises, le seul service qui reçoit vos données est Google Gemini : votre CV pour le lire, et la partie professionnelle de votre profil pour le rendre trouvable. Nous ne vendons jamais vos données."
       },
       {
         "title": "4. Durée de conservation et suppression",
@@ -430,6 +440,14 @@
       "invalidCredentials": "L’e-mail ou le code d’accès / mot de passe est incorrect.",
       "rateLimit": "Trop de tentatives. Réessayez dans quelques minutes.",
       "failed": "Connexion impossible. Veuillez réessayer."
+    },
+    "receptionist": "Connexion accueil",
+    "brand": "Pristini Job Fair",
+    "brandSub": "Pristini JE · 11 novembre 2026",
+    "intro": {
+      "company": "Connectez-vous à la CVthèque du salon avec l'e-mail et le code d'accès envoyés par le club.",
+      "admin": "Réservé à l'administrateur du club.",
+      "receptionist": "Pour les bénévoles à l'entrée. Utilisez l'e-mail et le code d'accès donnés par le club."
     }
   },
   "companies": {
@@ -471,7 +489,6 @@
     "edit": "Modifier mon profil",
     "editHint": "L’enregistrement met à jour votre profil approuvé et ses informations de recherche. Votre QR code reste identique.",
     "save": "Enregistrer les modifications",
-    "qr": "Télécharger mon QR code",
     "upload": "Importer un nouveau CV",
     "delete": "Supprimer mon compte",
     "hide": "Masquer mon profil",
@@ -497,6 +514,420 @@
     "deleteSubmit": "Supprimer définitivement mon compte",
     "deleteBusy": "Suppression…",
     "deleteFailed": "Impossible de supprimer votre compte. Aucune suppression n’a été confirmée. Veuillez réessayer.",
-    "deleteCancel": "Annuler"
+    "deleteCancel": "Annuler",
+    "showQr": "Afficher mon QR code",
+    "asRecruiters": "Voici ce que voient les recruteurs"
+  },
+  "admin": {
+    "nav": {
+      "overview": "Vue d'ensemble",
+      "candidates": "Candidats",
+      "companies": "Entreprises"
+    },
+    "notAdmin": "Cette page est réservée à l'administrateur du club.",
+    "loading": "Chargement…",
+    "overview": {
+      "title": "Vue d'ensemble admin",
+      "intro": "Est-ce que tout fonctionne ? Les chiffres se mettent à jour à chaque ouverture de la page.",
+      "unavailable": "Les chiffres ne peuvent pas être chargés pour le moment. Réessayez dans une minute.",
+      "people": "Comptes et profils",
+      "queue": "File des CV (aujourd'hui = depuis minuit, heure de Tunisie)",
+      "stats": {
+        "candidates": "Candidats",
+        "approved_profiles": "Profils validés",
+        "draft_profiles": "Brouillons",
+        "hidden_profiles": "Profils masqués",
+        "companies": "Entreprises",
+        "jobs_queued": "En attente dans la file",
+        "jobs_failed_today": "Échecs aujourd'hui",
+        "jobs_done_today": "Terminés aujourd'hui"
+      },
+      "failedTitle": "Extractions en échec",
+      "failedIntro": "Les plus récentes d'abord. Si beaucoup échouent avec le même message, le problème vient du quota de l'IA ou d'une clé, pas des candidats.",
+      "topErrors": "Messages les plus fréquents ({count} derniers échecs)",
+      "noFailed": "Aucune extraction en échec. 🎉",
+      "when": "Quand",
+      "kind": "Tâche",
+      "candidate": "Candidat",
+      "error": "Message",
+      "attempts": "Essais",
+      "kinds": {
+        "extract": "Lecture du CV",
+        "embed": "Index de recherche"
+      },
+      "noMessage": "(pas de message)",
+      "addCompany": "Ajouter une entreprise",
+      "door": "Ouvrir le scanner d'entrée"
+    },
+    "candidates": {
+      "title": "Candidats",
+      "intro": "Tous les candidats qui ont un profil, les plus récents d'abord. Ne supprimez que les profils indésirables ou abusifs : c'est irréversible.",
+      "count": "{count, plural, =0 {Aucun candidat pour l'instant} one {# candidat} other {# candidats}}",
+      "name": "Nom",
+      "email": "E-mail",
+      "status": "Statut",
+      "lookingFor": "Recherche",
+      "created": "Créé le",
+      "noName": "(pas encore de nom)",
+      "approved": "Validé",
+      "draft": "Brouillon",
+      "hidden": "Masqué",
+      "lookingForValues": {
+        "pfe": "PFE",
+        "internship": "Stage",
+        "job": "Emploi"
+      },
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce profil ?",
+      "deleteText": "Le profil, le brouillon et les tâches CV de {who} seront supprimés. Les entreprises ne le trouveront plus. Son compte reste, il pourra recommencer. C'est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer le profil",
+      "deleted": "Profil supprimé.",
+      "deleteFailed": "Le profil n'a pas pu être supprimé. Réessayez."
+    }
+  },
+  "shell": {
+    "appName": "Pristini Job Fair",
+    "brandSub": "Pristini JE · 11 nov. 2026",
+    "nav": {
+      "label": "Navigation principale",
+      "home": "Accueil",
+      "profile": "Mon profil",
+      "help": "Aide",
+      "cvs": "CV",
+      "scan": "Scanner QR",
+      "myCompany": "Mon entreprise",
+      "overview": "Vue d'ensemble",
+      "companies": "Entreprises",
+      "candidates": "Candidats",
+      "jobs": "Extractions",
+      "attendance": "Présences",
+      "receptionists": "Accueil",
+      "door": "Entrée"
+    }
+  },
+  "profileSheet": {
+    "noName": "Nom non renseigné",
+    "about": "À propos",
+    "skills": "Compétences",
+    "skillGroups": {
+      "technical": "Techniques",
+      "tool": "Outils",
+      "soft": "Savoir-être"
+    },
+    "experience": "Expérience",
+    "projects": "Projets",
+    "education": "Formation",
+    "languages": "Langues",
+    "certifications": "Certifications",
+    "present": "Aujourd'hui"
+  },
+  "publicProfile": {
+    "back": "Retour aux CV",
+    "download": "Télécharger le PDF",
+    "companiesOnly": "Ce profil est visible uniquement par les entreprises inscrites au salon.",
+    "disabled": "Votre compte entreprise est désactivé. Contactez les organisateurs.",
+    "failed": "Ce profil ne peut pas être chargé pour le moment. Réessayez dans une minute.",
+    "draft": "Pas encore validé",
+    "hidden": "Masqué par le candidat"
+  },
+  "cvs": {
+    "title": "Candidats",
+    "intro": "Cherchez par compétence, par une courte phrase, ou filtrez. Ouvrez une carte pour lire le CV complet.",
+    "count": "{count, plural, =0 {Aucun candidat ne correspond} one {# candidat} other {# candidats}}",
+    "scan": "Scanner QR",
+    "searchLabel": "Chercher parmi les candidats",
+    "searchPlaceholder": "Une compétence (« React ») ou une phrase (« projets de vision par ordinateur »)",
+    "domainLabel": "Domaine",
+    "allDomains": "Tous les domaines",
+    "cityLabel": "Ville",
+    "cityPlaceholder": "Ville",
+    "search": "Chercher",
+    "lookingFor": "Recherche",
+    "all": "Tous",
+    "short": {
+      "pfe": "PFE",
+      "internship": "Stage",
+      "job": "Emploi"
+    },
+    "clear": "Effacer les filtres",
+    "invalid": "Un des filtres n'est pas valide. Effacez les filtres et réessayez.",
+    "failed": "La recherche ne répond pas pour le moment. Réessayez dans une minute.",
+    "degraded": "La recherche par le sens est momentanément indisponible : ces résultats contiennent vos mots exacts.",
+    "noResults": "Aucun candidat ne correspond",
+    "noResultsHint": "Essayez avec moins de mots, ou retirez un filtre.",
+    "noneYet": "Pas encore de profils",
+    "noneYetHint": "Les profils apparaissent ici dès que les étudiants les valident.",
+    "open": "Voir le profil complet",
+    "noName": "Nom non renseigné",
+    "more": "+{count}",
+    "pagination": "Pages",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pages}",
+    "disabled": "Votre compte entreprise est désactivé. Contactez les organisateurs.",
+    "countRanked": "Meilleures correspondances en premier · {count, plural, one {# candidat} other {# candidats}}"
+  },
+  "scan": {
+    "title": "Scanner le QR code d'un candidat",
+    "intro": "Demandez à l'étudiant de montrer le QR code sur son téléphone. Son profil s'ouvre tout seul.",
+    "start": "Activer la caméra",
+    "denied": "La caméra est bloquée",
+    "deniedHint": "Autorisez la caméra pour ce site dans les réglages du navigateur, puis appuyez sur le bouton ci-dessous.",
+    "noCamera": "Aucune caméra n'a été trouvée sur cet appareil.",
+    "failed": "La caméra n'a pas démarré. Appuyez sur le bouton pour réessayer.",
+    "aim": "Placez le QR code dans le cadre.",
+    "opening": "Ouverture du profil…",
+    "notCandidate": "Ce n'est pas le QR code d'un candidat",
+    "notCandidateHint": "Demandez à l'étudiant d'ouvrir son QR code sur la plateforme.",
+    "tipTitle": "La caméra ne marche pas ?",
+    "tip": "Ouvrez l'appareil photo de votre téléphone et visez le QR code : il ouvre le même profil dans votre navigateur."
+  },
+  "myCompany": {
+    "intro": "Les informations et l'accès de votre entreprise.",
+    "companiesOnly": "Cette page est réservée aux comptes entreprise.",
+    "failed": "Les informations de votre entreprise ne peuvent pas être chargées ou enregistrées pour le moment. Réessayez dans une minute.",
+    "saved": "Enregistré.",
+    "invalid": "Vérifiez les champs : le nom est obligatoire, et le site doit commencer par http:// ou https://.",
+    "account": "Compte",
+    "loginEmail": "E-mail de connexion",
+    "status": "Statut",
+    "active": "Actif",
+    "disabled": "Désactivé",
+    "codeHint": "Code d'accès perdu ? Demandez à l'équipe Pristini JE : elle vous en envoie un nouveau par e-mail. Pour votre sécurité, personne ne peut lire l'ancien.",
+    "details": "Informations de l'entreprise",
+    "name": "Nom de l'entreprise",
+    "sector": "Secteur",
+    "sectorPlaceholder": "ex. Logiciel, Banque, Télécom",
+    "website": "Site web",
+    "description": "Courte description",
+    "descriptionPlaceholder": "Ce que vous faites et qui vous recrutez.",
+    "save": "Enregistrer"
+  },
+  "door": {
+    "eyebrow": "Entrée",
+    "title": "Enregistrer les étudiants",
+    "intro": "Scannez le QR code de chaque étudiant à son arrivée. Vert : il peut entrer.",
+    "start": "Activer la caméra",
+    "denied": "La caméra est bloquée",
+    "deniedHint": "Autorisez la caméra pour ce site dans les réglages du navigateur, puis appuyez sur le bouton.",
+    "noCamera": "Aucune caméra n'a été trouvée sur cet appareil.",
+    "cameraFailed": "La caméra n'a pas démarré. Appuyez sur le bouton pour réessayer.",
+    "aim": "Placez le QR code dans le cadre.",
+    "welcome": "Bienvenue",
+    "checkedInAt": "Arrivé(e) à {time}",
+    "alreadyTitle": "Déjà enregistré(e)",
+    "alreadyAt": "Entré(e) à {time}",
+    "noName": "Étudiant",
+    "unknownTitle": "Ce n'est pas le QR code d'un étudiant",
+    "unknownHint": "Demandez-lui d'ouvrir son QR code sur la plateforme. Les badges entreprise et staff ne s'enregistrent pas ici.",
+    "failedTitle": "Enregistrement impossible",
+    "failedHint": "Un problème de notre côté. Scannez à nouveau dans un instant.",
+    "offlineTitle": "Pas de connexion",
+    "offlineHint": "Vérifiez l'internet du téléphone, puis scannez à nouveau.",
+    "tapNext": "Touchez pour la personne suivante",
+    "next": "Scanner la personne suivante",
+    "thisSession": "Enregistrés depuis ce téléphone"
+  },
+  "jobs": {
+    "title": "Extractions",
+    "intro": "Chaque traitement de CV, en direct, du plus récent au plus ancien. Beaucoup d'échecs avec le même message : c'est le quota de l'IA ou une clé, pas les étudiants.",
+    "adminOnly": "Cette page est réservée à l'administrateur du club.",
+    "filter": "Filtrer par statut",
+    "all": "Tous",
+    "status": {
+      "queued": "En attente",
+      "processing": "En cours",
+      "failed": "Échoué",
+      "done": "Terminé"
+    },
+    "failed": "Les traitements ne peuvent pas être chargés pour le moment.",
+    "empty": "Aucun traitement ici",
+    "emptyHint": "Les traitements apparaissent dès qu'un étudiant dépose ou valide un CV.",
+    "seconds": "{s} s",
+    "attempts": "{n, plural, one {# essai} other {# essais}}"
+  },
+  "attendance": {
+    "title": "Présences",
+    "intro": "Qui est entré par la porte, du plus récent au plus ancien. Se met à jour tout seul.",
+    "adminOnly": "Cette page est réservée à l'administrateur du club.",
+    "failed": "La liste des présences ne peut pas être chargée pour le moment.",
+    "total": "Enregistrés",
+    "empty": "Personne n'est encore enregistré",
+    "emptyHint": "Les arrivées apparaissent ici dès que la porte les scanne.",
+    "by": "par {who}",
+    "scanners": "Bénévoles qui scannent"
+  },
+  "receptionists": {
+    "title": "Accueil",
+    "intro": "Les bénévoles qui enregistrent les étudiants à l'entrée. Chacun a son propre accès.",
+    "adminOnly": "Cette page est réservée à l'administrateur du club.",
+    "addTitle": "Ajouter un bénévole",
+    "name": "Nom",
+    "email": "E-mail",
+    "add": "Ajouter",
+    "adding": "Ajout…",
+    "addHint": "Il reçoit un e-mail avec un code d'accès de 10 caractères et le lien de connexion. Personne d'autre ne voit jamais ce code.",
+    "listTitle": "{count, plural, =0 {Aucun bénévole} one {# bénévole} other {# bénévoles}}",
+    "empty": "Ajoutez les bénévoles avant l'ouverture des portes.",
+    "remove": "Retirer",
+    "confirmRemove": "Retirer {name} ? Ses enregistrements restent dans la liste des présences.",
+    "added": "Ajouté. Le code d'accès part par e-mail.",
+    "emailFailed": "Le compte a été créé, mais l'e-mail n'est pas parti. Le code ne peut pas être affiché : retirez ce bénévole et ajoutez-le à nouveau.",
+    "emailUsed": "Cet e-mail a déjà un compte sur la plateforme.",
+    "invalid": "Vérifiez le nom et l'e-mail.",
+    "failed": "Ça n'a pas marché. Réessayez dans une minute.",
+    "removed": "Retiré.",
+    "loadFailed": "La liste ne peut pas être chargée pour le moment."
+  },
+  "noCv": {
+    "title": "Je n'ai pas encore de CV",
+    "text": "Construisez votre profil à la main avec le même formulaire. Comptez une dizaine de minutes : les recruteurs le voient exactement comme les autres.",
+    "lookingFor": "Je recherche",
+    "choices": {
+      "pfe": "PFE",
+      "internship": "Stage",
+      "job": "Emploi"
+    },
+    "start": "Remplir mon profil à la main",
+    "working": "Ouverture du formulaire…",
+    "alreadyApproved": "Votre profil est déjà validé : modifiez-le depuis Mon profil.",
+    "running": "Votre CV est encore en cours de lecture. Attendez, ou revenez dans une minute.",
+    "failed": "Ça n'a pas marché. Réessayez dans une minute."
+  },
+  "help": {
+    "students": {
+      "title": "Guide étudiant",
+      "intro": "De votre CV au salon en six étapes. Une dizaine de minutes.",
+      "steps": [
+        {
+          "title": "Créez votre compte",
+          "text": "Inscrivez-vous avec votre e-mail et un mot de passe, puis ouvrez le lien que nous vous envoyons pour le confirmer. Rien reçu ? Regardez dans vos spams."
+        },
+        {
+          "title": "Déposez votre CV",
+          "text": "Un PDF, JPG ou PNG de 5 Mo maximum. Une photo nette de votre CV prise avec votre téléphone fonctionne aussi. Pas encore de CV ? Choisissez « Je n'ai pas encore de CV » et remplissez le même formulaire à la main."
+        },
+        {
+          "title": "Vérifiez et validez votre profil",
+          "text": "Notre IA remplit votre profil. Corrigez ce qu'elle a mal lu, complétez ce qui manque, puis validez. Personne ne voit rien avant vous."
+        },
+        {
+          "title": "Recevez votre QR code",
+          "text": "Une fois validé, votre QR code apparaît sur la plateforme. Il reste le même même si vous modifiez votre profil plus tard."
+        },
+        {
+          "title": "Le jour du salon",
+          "text": "Ouvrez votre QR code avant d'arriver. Montrez-le à l'entrée, où les bénévoles vous enregistrent, puis aux recruteurs à chaque stand. Montez la luminosité de l'écran : le scan est plus rapide."
+        },
+        {
+          "title": "Modifier, masquer ou supprimer",
+          "text": "Depuis Mon profil, vous pouvez modifier votre profil, déposer un CV plus récent, masquer votre profil aux entreprises ou supprimer votre compte."
+        }
+      ],
+      "contactTitle": "Besoin d'aide ?",
+      "contact": "Écrivez-nous à pristini.cv.platform@gmail.com.",
+      "cta": "Commencer : déposer mon CV",
+      "faq": "Lire la FAQ"
+    },
+    "companies": {
+      "title": "Guide entreprise",
+      "intro": "Tout ce dont un recruteur a besoin au salon, une action par étape.",
+      "sections": [
+        {
+          "title": "Se connecter",
+          "steps": [
+            "Ouvrez le lien reçu dans notre e-mail.",
+            "Saisissez votre adresse e-mail.",
+            "Saisissez le code d'accès reçu par e-mail.",
+            "Cliquez sur Se connecter."
+          ]
+        },
+        {
+          "title": "Trouver des candidats",
+          "steps": [
+            "Ouvrez la liste des CV.",
+            "Dans la barre de recherche, tapez une compétence (« React ») ou une courte phrase (« projets de vision par ordinateur »).",
+            "Appuyez sur Entrée.",
+            "Utilisez les filtres : domaine, ville, ce qu'ils recherchent."
+          ]
+        },
+        {
+          "title": "Ouvrir un profil",
+          "steps": [
+            "Cliquez sur la carte d'un candidat.",
+            "Lisez le CV complet : expérience, formation, projets, compétences.",
+            "L'e-mail et le téléphone sont en haut du profil."
+          ]
+        },
+        {
+          "title": "Scanner un QR code au stand",
+          "steps": [
+            "Demandez à l'étudiant de montrer son QR code sur son téléphone.",
+            "Cliquez sur Scanner QR.",
+            "Si votre téléphone demande la caméra, appuyez sur Autoriser.",
+            "Pointez votre caméra vers le QR code.",
+            "Patientez : le profil s'ouvre."
+          ]
+        },
+        {
+          "title": "Télécharger un CV",
+          "steps": [
+            "Ouvrez un profil.",
+            "Cliquez sur Télécharger le PDF."
+          ]
+        }
+      ],
+      "helpTitle": "Aide le jour J",
+      "helpEmail": "E-mail : pristini.cv.platform@gmail.com",
+      "helpPhone": "Membre du club de permanence : Ahmed Berrais, 24 822 587. Bloqué ? Appelez ce numéro.",
+      "login": "Connexion entreprise"
+    }
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "intro": "Des réponses courtes et honnêtes. Toujours bloqué ? Écrivez à pristini.cv.platform@gmail.com.",
+    "items": [
+      {
+        "q": "C'est quoi, cette plateforme ?",
+        "a": "C'est la plateforme CV du salon de l'emploi de Pristini JE, le mercredi 11 novembre 2026. Vous déposez votre CV une seule fois, notre IA en fait un profil, et toutes les entreprises du salon peuvent vous trouver. Vous recevez ensuite un code QR à montrer sur les stands."
+      },
+      {
+        "q": "Est-ce que c'est gratuit ?",
+        "a": "Oui, c'est gratuit pour les étudiants."
+      },
+      {
+        "q": "Qui peut voir mon CV et mon profil ?",
+        "a": "Personne, tant que vous n'avez pas vérifié et validé votre profil. Ensuite, toutes les entreprises inscrites au salon peuvent voir l'intégralité de votre profil, y compris votre téléphone et votre e-mail, pour vous contacter pour un entretien. Nous ne vendons jamais vos données."
+      },
+      {
+        "q": "Pourquoi une IA lit mon CV, et est-ce qu'elle garde mon fichier ?",
+        "a": "Pour vous éviter de tout taper : Google Gemini lit votre CV via Google Cloud, qui ne l'utilise pas pour entraîner les modèles de Google. Votre fichier est supprimé dès qu'il a été lu. Pour que l'on vous trouve, la partie professionnelle de votre profil (jamais votre nom ni vos coordonnées) passe par le service gratuit de Gemini, que Google peut utiliser pour améliorer son IA."
+      },
+      {
+        "q": "Et si l'IA se trompe ?",
+        "a": "Pas de souci : vous vérifiez tout avant que quiconque le voie. Corrigez ce que l'IA a mal lu, complétez ce qui manque, puis validez votre profil."
+      },
+      {
+        "q": "Quels fichiers puis-je déposer ?",
+        "a": "Un PDF, un JPG ou un PNG, 5 Mo maximum. Une photo de votre CV prise avec votre téléphone fonctionne aussi. Un fichier Word doit d'abord être exporté en PDF."
+      },
+      {
+        "q": "À quoi sert le code QR ?",
+        "a": "Une fois votre profil validé, vous recevez un code QR sur la plateforme. Montrez-le à l'entrée et aux recruteurs au salon : ils le scannent et votre profil s'ouvre. Ouvrez-le sur votre téléphone avant d'arriver."
+      },
+      {
+        "q": "Puis-je modifier mon profil plus tard ?",
+        "a": "Oui. Déposez un CV plus récent quand vous voulez et vérifiez le nouveau profil. Les recruteurs continuent de voir votre profil actuel jusqu'à ce que vous validiez le nouveau."
+      },
+      {
+        "q": "Puis-je masquer ou supprimer mon profil ?",
+        "a": "Oui, à tout moment, depuis « Mon profil ». Le masquer le retire de la recherche des entreprises ; le supprimer efface votre profil et votre compte."
+      },
+      {
+        "q": "Que deviennent mes données après le salon ?",
+        "a": "Votre profil est conservé pour ce salon de l'emploi, et vous pouvez le supprimer avec votre compte à tout moment depuis « Mon profil ». Vous pouvez aussi demander à consulter, corriger ou supprimer vos données en écrivant à pristini.cv.platform@gmail.com."
+      }
+    ]
   }
 }

@@ -118,7 +118,7 @@ test("approving twice with the same draft does nothing the second time", async (
   assert.equal((await embedJobs(c.id)).length, 1);
 });
 
-test("the approved page shows a QR code that scans to /p/<public_id>, and a named download", async () => {
+test("the approved page shows a QR code that scans to /p/<public_id>, with nothing to download", async () => {
   const c = await candidateWithDraft();
   await approve(c.cookie, { updated_at: c.updatedAt });
   const { public_id } = await profileOf(c.id);
@@ -129,7 +129,7 @@ test("the approved page shows a QR code that scans to /p/<public_id>, and a name
   const png = PNG.sync.read(Buffer.from(src, "base64"));
   const decoded = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
   assert.equal(decoded?.data, `${process.env.APP_URL ?? "http://127.0.0.1:3000"}/p/${public_id}`);
-  assert.match(html, /download="qr-sarra-ben-ali\.png"/);
+  assert.doesNotMatch(html, /\sdownload[=\s>]/, "the QR is shown, never offered as a file (Ahmed, 02-11)");
   assert.doesNotMatch(decoded!.data, /sarra|@/i); // the QR holds no name, no email
 });
 

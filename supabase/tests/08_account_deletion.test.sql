@@ -14,7 +14,7 @@ select is(
 
 select set_eq(
   $$ select table_name from public.leftover_rows('00000000-0000-0000-0000-000000000000') $$,
-  array['profiles', 'profile_drafts', 'companies', 'extraction_jobs'],
+  array['profiles', 'profile_drafts', 'companies', 'extraction_jobs', 'attendance'],
   'leftover_rows() checks every table that holds a user''s rows');
 
 -- ── a candidate with everything: a live profile with its embedding, a draft, jobs ─
